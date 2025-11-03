@@ -1,37 +1,40 @@
-# libXSched
+# libucc
 
-#### 介绍
-A user space component provides seamless support for various XPUs runtimes to use XSched scheduling framework.
+<div align="center">
 
-#### 软件架构
-软件架构说明
+[English](./README.en_US.md) | **中文简体**
 
+</div>
 
-#### 安装教程
+## 介绍
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+拦截 npu 的 ioctl 接口并通过 vstream_manage 系统调用转发给 xsched 内核
 
-#### 使用说明
+## 编译
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+准备头文件 xcu_vstream.h，在 XSched 内核 `include/uapi/linux` 目录下，复制头文件到 `/usr/include/linux`
 
-#### 参与贡献
+```bash
+cp xcu_vstream.h /usr/include/linux
+```
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+执行编译命令，生成 libucc_engine.so 共享库
 
+```bash
+make clean && make
+```
 
-#### 特技
+## 使用
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+方式一：运行模型时，加载共享库，进入当前模型有效
+
+```bash
+LD_PRELOAD=<path_to_libucc> <run_model_cmd>
+```
+
+方式二：配置环境变量，对当前 shell 会话有效
+
+```bash
+export LD_PRELOAD=<path_to_libucc>
+<run_model_cmd>
+```
